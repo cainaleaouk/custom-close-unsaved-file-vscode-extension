@@ -14,6 +14,8 @@ This extension intercepts `Cmd+W` on dirty files and shows a QuickPick where:
 
 Clean files close normally.
 
+<img width="612" height="153" alt="image" src="https://github.com/user-attachments/assets/2c11dd0c-cfdd-4f63-87a4-601e8aec1ae3" />
+
 ## Install
 
 From the marketplace: search for "Custom Close Prompt" and install.
