@@ -1,0 +1,91 @@
+{
+  "name": "close-flow",
+  "displayName": "Custom Close Prompt",
+  "description": "Replaces the native save-changes prompt with a QuickPick where Enter saves, Space discards, and Escape cancels.",
+  "version": "0.0.1",
+  "publisher": "cainaleao",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cainaleaouk/custom-close-unsaved-file-vscode-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cainaleaouk/custom-close-unsaved-file-vscode-extension/issues"
+  },
+  "homepage": "https://github.com/cainaleaouk/custom-close-unsaved-file-vscode-extension#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Keymaps",
+    "Other"
+  ],
+  "keywords": [
+    "close",
+    "save",
+    "unsaved",
+    "prompt",
+    "quickpick",
+    "keyboard"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "closeFlow.close",
+        "title": "Close Flow: Close Active Editor"
+      },
+      {
+        "command": "closeFlow.discard",
+        "title": "Close Flow: Discard and Close"
+      },
+      {
+        "command": "closeFlow.save",
+        "title": "Close Flow: Save and Close"
+      },
+      {
+        "command": "closeFlow.cancel",
+        "title": "Close Flow: Cancel Pending Close"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "closeFlow.close",
+        "key": "cmd+w",
+        "mac": "cmd+w",
+        "when": "editorFocus && !closeFlow.pending"
+      },
+      {
+        "command": "closeFlow.discard",
+        "key": "space",
+        "when": "closeFlow.pending"
+      },
+      {
+        "command": "closeFlow.save",
+        "key": "enter",
+        "when": "closeFlow.pending"
+      },
+      {
+        "command": "closeFlow.cancel",
+        "key": "escape",
+        "when": "closeFlow.pending"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}
